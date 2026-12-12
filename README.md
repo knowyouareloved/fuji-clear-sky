@@ -1,5 +1,7 @@
 # fuji-clear-sky
 
+[![tests](https://github.com/knowyouareloved/fuji-clear-sky/actions/workflows/test.yml/badge.svg)](https://github.com/knowyouareloved/fuji-clear-sky/actions/workflows/test.yml)
+
 Can I predict tomorrow's clear-sky days at Lake Kawaguchiko (Fuji) from today's weather?
 
 ![Clear days by month](docs/clear_by_month.png)
