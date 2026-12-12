@@ -9,3 +9,8 @@ df["month"] = df["time"].dt.month
 
 print(len(df), "days | share of clear tomorrows:", round(df["clear_tmrw"].mean(), 2))
 print(df.groupby("month")["clear_tmrw"].mean().round(2))
+
+# time-based split: never shuffle, the future is the test
+train = df[df["time"].dt.year <= 2023]
+test = df[df["time"].dt.year >= 2024]
+print("train", len(train), "| test", len(test))
