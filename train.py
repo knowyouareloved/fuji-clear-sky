@@ -57,3 +57,18 @@ for d in (train, test):
 CYCLIC = [f for f in FEATURES if f != "month"] + ["month_sin", "month_cos"]
 run("logreg_balanced_cyclic", make_pipeline(StandardScaler(),
     LogisticRegression(max_iter=1000, class_weight="balanced")), CYCLIC)
+
+import joblib
+from pathlib import Path
+
+# the test picked the winner; now retrain it on ALL years for real use
+final = make_pipeline(StandardScaler(),
+                      LogisticRegression(max_iter=1000, class_weight="balanced"))
+final.fit(df[FEATURES], df["clear_tmrw"])
+with mlflow.start_run(run_name="final_all_years"):
+    mlflow.log_param("model", "logreg_balanced")
+    mlflow.log_param("trained_on", "2016-2025")
+    mlflow.sklearn.log_model(final, name="model", input_example=df[FEATURES].head(3))
+Path("models").mkdir(exist_ok=True)
+joblib.dump(final, "models/fuji_logreg.joblib")
+print("saved models/fuji_logreg.joblib")
