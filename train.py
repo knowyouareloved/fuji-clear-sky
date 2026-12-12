@@ -45,3 +45,5 @@ def run(name, model, features=FEATURES):
         print(name, "F1:", round(f1, 3))
 
 run("logreg", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)))
+run("logreg_balanced", make_pipeline(StandardScaler(),
+    LogisticRegression(max_iter=1000, class_weight="balanced")))
