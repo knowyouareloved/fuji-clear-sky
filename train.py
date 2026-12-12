@@ -27,3 +27,21 @@ with mlflow.start_run(run_name="persistence"):
     mlflow.log_param("model", "persistence")
     mlflow.log_metric("f1_test", f1)
     print("persistence F1:", round(f1, 3))
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+FEATURES = ["cloud_cover_mean", "relative_humidity_2m_mean", "precipitation_sum",
+            "wind_speed_10m_max", "temperature_2m_mean", "month"]
+
+def run(name, model, features=FEATURES):
+    with mlflow.start_run(run_name=name):
+        model.fit(train[features], train["clear_tmrw"])
+        f1 = f1_score(test["clear_tmrw"], model.predict(test[features]))
+        mlflow.log_param("model", name)
+        mlflow.log_param("features", ",".join(features))
+        mlflow.log_metric("f1_test", f1)
+        print(name, "F1:", round(f1, 3))
+
+run("logreg", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)))
