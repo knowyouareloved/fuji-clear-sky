@@ -34,3 +34,7 @@ Run it:
     mlflow ui --backend-store-uri sqlite:///mlflow.db
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+
+## Live forecast
+
+Every evening a GitHub Action runs `predict.py` and saves tomorrow's clear-sky score to [`predictions/`](predictions/). The score comes from a class-balanced model, so it runs high; it is not a calibrated probability.
