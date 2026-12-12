@@ -47,3 +47,6 @@ def run(name, model, features=FEATURES):
 run("logreg", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)))
 run("logreg_balanced", make_pipeline(StandardScaler(),
     LogisticRegression(max_iter=1000, class_weight="balanced")))
+from sklearn.ensemble import RandomForestClassifier
+run("forest_balanced", RandomForestClassifier(
+    n_estimators=300, min_samples_leaf=5, class_weight="balanced", random_state=0))
