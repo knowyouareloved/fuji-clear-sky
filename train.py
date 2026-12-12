@@ -50,3 +50,10 @@ run("logreg_balanced", make_pipeline(StandardScaler(),
 from sklearn.ensemble import RandomForestClassifier
 run("forest_balanced", RandomForestClassifier(
     n_estimators=300, min_samples_leaf=5, class_weight="balanced", random_state=0))
+import numpy as np
+for d in (train, test):
+    d["month_sin"] = np.sin(2 * np.pi * d["month"] / 12)
+    d["month_cos"] = np.cos(2 * np.pi * d["month"] / 12)
+CYCLIC = [f for f in FEATURES if f != "month"] + ["month_sin", "month_cos"]
+run("logreg_balanced_cyclic", make_pipeline(StandardScaler(),
+    LogisticRegression(max_iter=1000, class_weight="balanced")), CYCLIC)
