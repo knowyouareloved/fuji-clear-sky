@@ -6,9 +6,9 @@ Can I predict tomorrow's clear-sky days at Lake Kawaguchiko (Fuji) from today's 
 
 ## What I found
 
-1. WRITE: the season (which months are best and worst for seeing Fuji, and roughly how much)
-2. WRITE: the baseline (did a model beat "tomorrow = today", and what did it take?)
-3. WRITE: what didn't help (the forest and the cyclic month)
+1. Winter offers the best conditions for viewing Mount Fuji. Around 43% of January days are clear, compared with only about 4% in June and September. This seasonal difference is likely related to the rainy season (梅雨) in June and increased rainfall and typhoon activity in September.
+2. A standard logistic regression performed worse than a simple persistence baseline. Predicting that tomorrow's weather will be the same as today's achieved an F1 score of 0.358, compared with just 0.262 for logistic regression. Because clear days are relatively rare (roughly one in five days), the model learned to predict them too infrequently. Applying class weights addressed this imbalance, raising the F1 score to 0.459 and outperforming the baseline by approximately 0.10.
+3. More complex models offered no meaningful improvement. Random forest achieved an F1 score of 0.444, while encoding the month as a cyclical variable achieved 0.454. Neither outperformed the simpler class-weighted logistic regression. Given that the evaluation covers only two test years, these small differences may simply reflect random variation rather than genuine improvements. Therefore, the simpler balanced logistic regression is the most sensible model to retain.
 
 | run | F1 on 2024–25 |
 |---|---|
