@@ -1,0 +1,6 @@
+run,f1_test
+logreg_balanced,0.459
+logreg_balanced_cyclic,0.454
+forest_balanced,0.444
+persistence,0.358
+logreg,0.262
