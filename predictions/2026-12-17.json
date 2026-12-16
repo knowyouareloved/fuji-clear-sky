@@ -1,0 +1,12 @@
+{
+  "made_on": "2026-12-17",
+  "p_clear_tomorrow": 0.671,
+  "today": {
+    "cloud_cover_mean": 48.0,
+    "relative_humidity_2m_mean": 86.0,
+    "precipitation_sum": 11.4,
+    "wind_speed_10m_max": 14.8,
+    "temperature_2m_mean": 7.8,
+    "month": 12.0
+  }
+}
