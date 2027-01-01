@@ -1,0 +1,12 @@
+{
+  "made_on": "2027-01-02",
+  "p_clear_tomorrow": 0.917,
+  "today": {
+    "cloud_cover_mean": 4.0,
+    "relative_humidity_2m_mean": 49.0,
+    "precipitation_sum": 0.0,
+    "wind_speed_10m_max": 23.8,
+    "temperature_2m_mean": -2.1,
+    "month": 1.0
+  }
+}
